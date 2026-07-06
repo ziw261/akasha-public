@@ -1,0 +1,27 @@
+services:
+  akasha:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      AKASHA_DATABASE_URL: postgresql+psycopg://akasha:akasha@postgres:5432/akasha
+      AKASHA_HOST: 0.0.0.0
+      AKASHA_PORT: 8765
+    ports:
+      - "127.0.0.1:18765:8765"
+    command: >
+      sh -c "akasha migrate && akasha serve"
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: akasha
+      POSTGRES_USER: akasha
+      POSTGRES_PASSWORD: akasha
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - akasha-postgres:/var/lib/postgresql/data
+
+volumes:
+  akasha-postgres:

@@ -1,0 +1,70 @@
+# Third-Party License Notices
+
+Akasha itself is MIT-licensed (see [LICENSE](LICENSE)). This file lists the
+licenses of runtime dependencies, integrated components, and model weights used
+by the project.
+
+## Runtime Python Dependencies (from pyproject.toml)
+
+These are installed as part of `akasha-memory`. Each is used in unmodified form
+as a library; no code is copied into this repository.
+
+| Dependency | License (SPDX) | Notes |
+| --- | --- | --- |
+| `alembic>=1.13` | MIT | |
+| `fastapi>=0.111` | MIT | |
+| `mcp>=1.0` | MIT | Python MCP server library |
+| `pydantic>=2.7` | MIT | |
+| `pydantic-settings>=2.3` | MIT | |
+| `psycopg[binary]>=3.2` | LGPL-2.1+ (library); MIT (binary driver) | Linking exception permits integration |
+| `pyyaml>=6.0` | MIT | |
+| `sqlalchemy>=2.0` | MIT | |
+| `typer>=0.12` | MIT | |
+| `uvicorn>=0.30` | MIT | |
+
+## Dev / Test Dependencies (optional)
+
+| Dependency | License (SPDX) | Notes |
+| --- | --- | --- |
+| `httpx>=0.27` | BSD-3-Clause | |
+| `pytest>=8.2` | MIT | |
+| `pytest-cov>=5.0` | MIT | |
+| `ruff>=0.5` | MIT | |
+
+## Integrated / Derived Components
+
+### Hindsight Retrieval Engine
+
+**Project:** [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight)
+**License:** MIT
+**Use:** Derived, internal-only vector retrieval index. Akasha does not
+distribute Hindsight's source; it runs it as a separate service via Docker.
+This notice is included for attribution.
+
+### Embedding Model (Hindsight)
+
+**Model:** `intfloat/multilingual-e5-small`
+**License:** MIT
+**Use:** ONNX-format embedding model for multilingual retrieval. Loaded and run
+entirely inside Hindsight's container. 384-dim, CPU-only.
+
+### Reranker Model (Hindsight)
+
+**Model:** `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`
+**License:** Apache-2.0
+**Use:** Local CPU cross-encoder reranker, latency-gated. Loaded and run
+entirely inside Hindsight's container.
+
+### Affect Model (Native, Not Vendored)
+
+**Inspiration:** [Ombre Brain](https://github.com/P0luz/Ombre-Brain) (MIT)
+**Use:** Reimplemented natively as SQL columns + Python read-time computation
+from the published model (Russell circumplex valence/arousal + Ebbinghaus-style
+decay + salience surfacing). No code is copied; no attribution obligation
+arises from the independent implementation.
+
+## Docker Base Image
+
+Akasha's Dockerfile uses `python:3.12-slim` (Debian-based). See
+`python:3.12-slim` licensing at https://hub.docker.com/_/python/. This is a
+separate license axis from the Python package dependencies above.

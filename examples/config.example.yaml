@@ -1,0 +1,10 @@
+database_url: postgresql+psycopg://akasha:akasha@localhost:5432/akasha
+host: 127.0.0.1
+port: 8765
+log_level: info
+api_keys: hermes-key,codex-key
+api_key_bindings: hermes-key:hermes,codex-key:codex
+strict_context_validation: false
+embedding_provider: hash
+embedding_model_id: akasha-hash-v1
+embedding_dimensions: 64
